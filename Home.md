@@ -15,6 +15,7 @@ gcc -o c4 c4.c  (you may need the -m32 option on 64bit machines)
 ./c4 c4.c c4.c hello.c
 ```
 
+C4 在 Windows / Linux / MAC 中都可以執行，使用的完全是標準 C 語言語法！
 
 
 
