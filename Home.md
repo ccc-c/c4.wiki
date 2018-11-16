@@ -2,7 +2,7 @@
 
 [C4](https://github.com/rswier/c4) 是 [Robert Swierczek](https://github.com/rswier/) 寫的一個小型 C 語言編譯器，[整個 C4](https://github.com/cccbook/c4/blob/master/c4.c) 只有 527 行，而且可以進行《自我編譯》。
 
-C4 編譯完成後，會產生一種 [堆疊機機器碼 (中介虛擬機)](vm)，放在記憶體內，然後立刻執行該機器碼。
+C4 編譯完成後，會產生一種《堆疊機機器碼》放在記憶體內，然後 [虛擬機](vm) 會立刻執行該機器碼。
 
 以下是 C4 編譯器的用法，或者您可以進一步學習 [更詳細的用法](usage) 。
 
