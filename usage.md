@@ -1,14 +1,21 @@
 # C4 編譯器的使用方式
 
+## 用 gcc 編譯 C4
+
 ```
-PS D:\ccc\book\c4> gcc c4.c -o c4
-PS D:\ccc\book\c4> ./c4 hello.c
+$ gcc c4.c -o c4
+```
+
+## 範例: hello.c
+
+* https://github.com/cccbook/c4/blob/master/hello.c
+
+```
+$ ./c4 hello.c
 hello, world
 exit(0) cycle = 9
-PS D:\ccc\book\c4> ./c4 sum.c
-sum(10)=55
-exit(0) cycle = 303
-PS D:\ccc\book\c4> ./c4 -s hello.c
+
+$ ./c4 -s hello.c
 1: #include <stdio.h>
 2:
 3: int main()
@@ -24,7 +31,17 @@ PS D:\ccc\book\c4> ./c4 -s hello.c
     LEV
 7: }
     LEV
-PS D:\ccc\book\c4> ./c4 -s sum.c
+```
+
+## 範例: sum.c
+
+* https://github.com/cccbook/c4/blob/master/sum.c
+
+```
+$ ./c4 sum.c
+sum(10)=55
+exit(0) cycle = 303
+$ ./c4 -s sum.c
 1: #include <stdio.h>
 2:
 3: // sum(n) = 1+2+...+n
@@ -97,4 +114,72 @@ PS D:\ccc\book\c4> ./c4 -s sum.c
     LEV
 19: }
     LEV
+```
+
+## 範例: fib.c
+
+* https://github.com/cccbook/c4/blob/master/fib.c
+
+```
+$ ./c4 fib.c
+f(7)=13
+exit(8) cycle = 920
+$ ./c4 -s fib.c
+1: #include <stdio.h>
+2:
+3: int f(n) {
+4:   if (n<=0) return 0;
+    ENT  0
+    LEA  2
+    LI
+    PSH
+    IMM  0
+    LE
+    BZ   0
+    IMM  0
+    LEV
+5:   if (n==1) return 1;
+    LEA  2
+    LI
+    PSH
+    IMM  1
+    EQ
+    BZ   0
+    IMM  1
+    LEV
+6:   return f(n-1) + f(n-2);
+    LEA  2
+    LI
+    PSH
+    IMM  1
+    SUB
+    PSH
+    JSR  11403348
+    ADJ  1
+    PSH
+    LEA  2
+    LI
+    PSH
+    IMM  2
+    SUB
+    PSH
+    JSR  11403348
+    ADJ  1
+    ADD
+    LEV
+7: }
+    LEV
+8:
+9: int main() {
+10:   printf("f(7)=%d\n", f(7));
+    ENT  0
+    IMM  11665496
+    PSH
+    IMM  7
+    PSH
+    JSR  11403348
+    ADJ  1
+    PSH
+    PRTF
+    ADJ  2
 ```
