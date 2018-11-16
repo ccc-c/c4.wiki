@@ -5,7 +5,7 @@ C4 編譯完成後，會立刻執行編譯出來的機器碼 (中介虛擬機)�
 ```
 OPEN: open
 READ: read
-CLOS: close, 
+CLOS: close
 PRTF: printf
 MALC: malloc
 FREE: free
