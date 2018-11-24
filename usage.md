@@ -15,7 +15,7 @@ $ ./c4 hello.c
 hello, world
 exit(0) cycle = 9
 
-$ ./c4 -s hello.c
+$ ./c4 -s hello.c       // 加上 -s 參數可以印出組合語言
 1: #include <stdio.h>
 2:
 3: int main()
@@ -31,6 +31,19 @@ $ ./c4 -s hello.c
     LEV
 7: }
     LEV
+
+$./c4 -d hello.c       // 加上 -d 參數可以印出執行過程
+1> ENT  0
+2> IMM  6946904
+3> PSH
+4> PRTF
+hello, world
+5> ADJ  1
+6> IMM  0
+7> LEV
+8> PSH
+9> EXIT
+exit(0) cycle = 9
 ```
 
 ## 範例: sum.c
